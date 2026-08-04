@@ -1,0 +1,3 @@
+This directory stores uploaded artwork images.
+It is intentionally kept in version control (via this placeholder file).
+All image files uploaded at runtime are excluded via .gitignore.

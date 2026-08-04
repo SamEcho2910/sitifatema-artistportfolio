@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>About Me — Siti Fatima</title>
+  <meta name="description"
+    content="Learn about Siti Fatima — painter, BFA and MFA graduate of the University of Dhaka, inspired by Sufism and the mystic Baul tradition." />
+  <meta name="keywords"
+    content="Siti Fatima, about, biography, painter, Sufism, Baul, University of Dhaka, contemporary art" />
+  <meta name="author" content="Siti Fatima" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About Me — Siti Fatima" />
+  <meta property="og:description" content="Painter, Dhaka. Inspired by Sufism and the Baul mystic tradition." />
+  <meta property="og:url" content="https://sitifatema.art/pages/about.html" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- CSS — load order matches homepage -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <!-- Preload Critical CSS -->
+  <link rel="preload" href="../css/variables.css" as="style" />
+  <link rel="preload" href="../css/reset.css" as="style" />
+  <link rel="preload" href="../css/typography.css" as="style" />
+  <link rel="preload" href="../css/layout.css" as="style" />
+  <link rel="preload" href="../css/components.css" as="style" />
+  <link rel="preload" href="../css/pages.css" as="style" />
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="../js/navigation.js" defer></script>
+  <script type="module" src="../js/animations.js" defer></script>
+  <script type="module" src="../js/sound.js" defer></script>
+  <script type="module" src="../js/cursor.js?v=4" defer></script>
+  <script type="module" src="../js/app.js?v=4" defer></script>
+  <script type="module" src="../js/pages/about.js" defer></script>
+
+  <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+</head>
+
+<body data-js-page="about">
+
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MOBILE NAV OVERLAY
+  ══════════════════════════════════════════════════════════ -->
+  <div class="mobile-nav-overlay" id="mobile-nav" data-js-mobile-nav role="dialog" aria-modal="true"
+    aria-label="Navigation menu">
+    <button class="mobile-nav-close" data-js-hamburger aria-label="Close navigation menu">&times;</button>
+    <nav aria-label="Mobile navigation">
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html" data-js-nav-link>Home</a></li>
+        <li><a href="../pages/about.html" data-js-nav-link class="active" aria-current="page">About Me</a></li>
+        <li><a href="../pages/work.html" data-js-nav-link>Gallery</a></li>
+        <li><a href="../pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
+        <li><a href="../pages/journals.html" data-js-nav-link>Journals</a></li>
+        <li><a href="../pages/contact.html" data-js-nav-link>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       NAVIGATION BAR
+  ══════════════════════════════════════════════════════════ -->
+  <nav class="nav-bar scrolled" data-js-navbar aria-label="Main navigation">
+
+    <a href="../index.html" class="nav-logo" aria-label="Siti Fatima — home">
+      Siti Fatima
+    </a>
+
+    <ul class="nav-links" role="list" aria-label="Site pages">
+      <li><a href="../index.html" data-js-nav-link>Home</a></li>
+      <li><a href="../pages/about.html" data-js-nav-link class="active" aria-current="page">About Me</a></li>
+      <li><a href="../pages/work.html" data-js-nav-link>Gallery</a></li>
+      <li><a href="../pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
+      <li><a href="../pages/journals.html" data-js-nav-link>Journals</a></li>
+      <li><a href="../pages/contact.html" data-js-nav-link>Contact</a></li>
+    </ul>
+
+    <div class="nav-controls">
+      <button class="hamburger" data-js-hamburger aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobile-nav">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════════════════════ -->
+  <main data-js-main id="main-content">
+
+    <!-- ────────────────────────────────────────────────────────
+         SECTION 1 — BIOGRAPHY (light cream)
+    ──────────────────────────────────────────────────────── -->
+    <section class="section section-light" aria-labelledby="about-heading">
+      <div class="container">
+
+        <!-- Page header -->
+        <div class="page-header animate-on-scroll" data-js-animate>
+          <span class="section-label">About</span>
+          <h1 id="about-heading">About Me</h1>
+        </div>
+
+        <!-- Two-column: portrait + bio -->
+        <div class="two-column">
+
+          <!-- Left column — portrait -->
+          <div class="portrait-placeholder animate-on-scroll stagger-1" data-js-animate role="img"
+            aria-label="Portrait of Siti Fatima">
+            <!-- Replace this div with <img> when photo is available:
+                 <img src="../img/portrait.jpg" alt="Siti Fatima in her studio" loading="eager"> -->
+          </div>
+
+          <!-- Right column — biography text -->
+          <div class="bio-text animate-on-scroll stagger-2" data-js-animate>
+
+            <span class="section-label">Biography</span>
+
+            <p>
+              Born in Dhaka in 1988, Siti Fatima discovered her passion for art from an early
+              age — inspired by her father's unfulfilled dream of painting. She completed her
+              <em>BFA (Honors)</em> and <em>MFA</em> from the Department of Drawing and Painting
+              at the Faculty of Fine Arts, University of Dhaka.
+            </p>
+
+            <p>
+              Fatima's roots trace back to the Sylhet region, a place steeped in the songs and
+              spiritual traditions of Sufi and Baul mystics. Over time, her artistic journey
+              evolved into an exploration of Sufism and mysticism — seeking to translate their
+              intangible essence into visual form.
+            </p>
+
+            <p>
+              Through her works, Fatima bridges the simplicity of the mystics' lives with the
+              complexity of modern existence. Her paintings embody a profound spiritual dialogue —
+              between the material and the divine, between the seen and the unseen.
+            </p>
+
+            <div class="about-stats" aria-label="Career highlights">
+
+              <div class="about-stat">
+                <div class="about-stat__number">15<span class="gold-text">+</span></div>
+                <div class="about-stat__label">Years Painting</div>
+              </div>
+
+              <div class="about-stat">
+                <div class="about-stat__number">40<span class="gold-text">+</span></div>
+                <div class="about-stat__label">Exhibitions</div>
+              </div>
+
+              <div class="about-stat">
+                <div class="about-stat__number">200<span class="gold-text">+</span></div>
+                <div class="about-stat__label">Works Created</div>
+              </div>
+
+            </div>
+
+            <div class="hero__actions">
+              <a href="../pages/work.html" class="btn btn-gold">View My Gallery</a>
+              <a href="../pages/contact.html" class="btn btn-outline">Get in Touch</a>
+            </div>
+
+          </div>
+          <!-- /bio-text -->
+
+        </div>
+        <!-- /two-column -->
+
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────────
+         SECTION 2 — ARTIST STATEMENT (dark)
+    ──────────────────────────────────────────────────────── -->
+    <section class="section section-dark" aria-labelledby="statement-heading">
+      <div class="container centered-content">
+
+        <div class="animate-on-scroll stagger-1" data-js-animate>
+
+          <span class="section-label" id="statement-heading">Artist Statement</span>
+
+          <!-- Decorative large opening quote -->
+          <div class="large-quote" aria-hidden="true">&ldquo;</div>
+
+          <blockquote class="statement-blockquote" cite="https://sitifatema.art">
+
+            <p>
+              My art is a visual reflection of inner spirituality — a quest to depict the unseen
+              connections between the Creator and creation. Deeply inspired by Sufism and the
+              mystic traditions of the Baul singers, my paintings are not mere representations,
+              but contemplations of divine truth and human experience.
+            </p>
+
+            <p>
+              The Bauls' songs — rich with metaphors and allegories — have become a guiding force
+              in my creative process. To me, painting is a meditative act — an attempt to hold onto
+              the fleeting essence of enlightenment. Each piece is a spiritual experiment: an attempt
+              to visualize the invisible, to make tangible the harmony between faith, philosophy,
+              and the human condition.
+            </p>
+
+          </blockquote>
+
+          <!-- Closing gold divider -->
+          <div class="gold-divider" aria-hidden="true"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <p>&copy; <span class="copyright-year">2026</span> Siti Fatima. All rights reserved.</p>
+      <p>Crafted with ♥</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top btn-circle" data-js-back-to-top aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 13V3M8 3L3 8M8 3l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- ══════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════════════════ -->
+</body>
+
+</html>

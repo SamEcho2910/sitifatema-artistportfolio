@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dashboard — Siti Fatima Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+  <!-- Admin CSS only -->
+  <link rel="stylesheet" href="../css/admin.css" />
+
+  <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+
+  <style>
+    /* Tab Styling */
+    .admin-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      padding-bottom: 0.5rem;
+    }
+    .admin-tab-btn {
+      background: none;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted, #718096);
+      cursor: pointer;
+      border-radius: 0.375rem 0.375rem 0 0;
+      transition: all 0.2s ease;
+      border-bottom: 2px solid transparent;
+    }
+    .admin-tab-btn:hover {
+      color: var(--color-primary, #cca43b);
+    }
+    .admin-tab-btn.active {
+      color: var(--color-primary, #cca43b);
+      border-bottom: 2px solid var(--color-primary, #cca43b);
+    }
+    .admin-tab-content {
+      display: none;
+    }
+    .admin-tab-content.active {
+      display: block;
+    }
+
+    /* About Me / Contact styling */
+    .settings-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .settings-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #1a202c;
+    }
+    
+    /* Series & Exhibitions items list styling */
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 1rem;
+      border-radius: 0.375rem;
+      margin-bottom: 0.75rem;
+    }
+    .admin-list-item__info h4 {
+      margin: 0 0 0.25rem 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.1rem;
+    }
+    .admin-list-item__info p {
+      margin: 0;
+      color: #718096;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body class="admin-root">
+
+  <!-- ══════════════════════════════════════════════════════════
+       TOP HEADER BAR
+  ══════════════════════════════════════════════════════════ -->
+  <header class="admin-header" role="banner">
+
+    <div>
+      <h1 class="admin-header__title">Siti Fatima Admin</h1>
+      <p class="admin-header__breadcrumb" data-js-breadcrumb>Artworks Dashboard</p>
+    </div>
+
+    <div class="admin-header__actions">
+      <a href="../index.html"
+         class="admin-btn admin-btn-ghost"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="View live portfolio (opens in new tab)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"
+             aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 2H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"
+                stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M10 1h5m0 0v5m0-5L7 9"
+                stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        View Site
+      </a>
+
+      <button class="admin-btn admin-btn-secondary"
+              data-js-logout
+              aria-label="Log out of admin panel">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"
+             aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 14H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4"
+                stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M11 11l3-3-3-3M14 8H6"
+                stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Logout
+      </button>
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════════════════════ -->
+  <main class="admin-content" id="main-content">
+
+    <!-- Tab list -->
+    <div class="admin-tabs" role="tablist">
+      <button class="admin-tab-btn active" data-tab="artworks" role="tab" aria-selected="true">Artworks</button>
+      <button class="admin-tab-btn" data-tab="series" role="tab" aria-selected="false">Series</button>
+      <button class="admin-tab-btn" data-tab="exhibitions" role="tab" aria-selected="false">Exhibitions</button>
+      <button class="admin-tab-btn" data-tab="journals" role="tab" aria-selected="false">Journals</button>
+      <button class="admin-tab-btn" data-tab="about" role="tab" aria-selected="false">About Me</button>
+      <button class="admin-tab-btn" data-tab="contact" role="tab" aria-selected="false">Contact Info</button>
+    </div>
+
+    <!-- ────────────────────────────────────────────────────────
+         ARTWORKS TAB
+    ──────────────────────────────────────────────────────── -->
+    <div class="admin-tab-content active" id="tab-artworks">
+      <!-- Stats Row -->
+      <div class="admin-stats-grid" style="--admin-cols: 3; margin-bottom: 2rem;" role="list" aria-label="Dashboard statistics">
+        <article class="admin-stat-card" role="listitem">
+          <div class="admin-stat-card__label">Total Artworks</div>
+          <div class="admin-stat-card__value" data-js-stat-total aria-live="polite">—</div>
+          <div class="admin-stat-card__change">from API</div>
+        </article>
+
+        <article class="admin-stat-card" role="listitem">
+          <div class="admin-stat-card__label">Categories</div>
+          <div class="admin-stat-card__value" data-js-stat-categories aria-live="polite">—</div>
+          <div class="admin-stat-card__change">distinct mediums</div>
+        </article>
+
+        <article class="admin-stat-card" role="listitem">
+          <div class="admin-stat-card__label">Featured</div>
+          <div class="admin-stat-card__value" data-js-stat-featured aria-live="polite">—</div>
+          <div class="admin-stat-card__change">on homepage</div>
+        </article>
+      </div>
+
+      <section class="admin-panel" aria-labelledby="artworks-panel-heading">
+        <div class="admin-panel__header">
+          <h2 class="admin-panel__title" id="artworks-panel-heading">Artworks</h2>
+          <div class="admin-panel__toolbar" role="group">
+            <div class="admin-view-toggle" role="group" aria-label="View mode">
+              <button class="admin-btn admin-btn-secondary active" data-js-view-grid aria-pressed="true" title="Grid view">Grid</button>
+              <button class="admin-btn admin-btn-secondary" data-js-view-list aria-pressed="false" title="List view">List</button>
+            </div>
+            <button class="admin-btn admin-btn-primary" data-js-add-artwork>Add New Artwork</button>
+          </div>
+        </div>
+        <div class="admin-panel__body">
+          <div data-js-artwork-container role="list" aria-busy="true">
+            <div class="admin-loading-state">
+              <div class="admin-spinner" style="width:28px;height:28px;border-width:3px"></div>
+              <p>Loading artworks…</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ────────────────────────────────────────────────────────
+         SERIES TAB
+    ──────────────────────────────────────────────────────── -->
+    <div class="admin-tab-content" id="tab-series">
+      <section class="admin-panel">
+        <div class="admin-panel__header">
+          <h2 class="admin-panel__title">Series &amp; Collections</h2>
+          <div class="admin-panel__toolbar">
+            <button class="admin-btn admin-btn-primary" data-js-add-series>Create New Series</button>
+          </div>
+        </div>
+        <div class="admin-panel__body">
+          <div data-js-series-container>
+            <!-- Rendered by dashboard.js -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ────────────────────────────────────────────────────────
+         EXHIBITIONS TAB
+    ──────────────────────────────────────────────────────── -->
+    <div class="admin-tab-content" id="tab-exhibitions">
+      <section class="admin-panel">
+        <div class="admin-panel__header">
+          <h2 class="admin-panel__title">Exhibition History</h2>
+          <div class="admin-panel__toolbar">
+            <button class="admin-btn admin-btn-primary" data-js-add-exhibition>Add New Exhibition</button>
+          </div>
+        </div>
+        <div class="admin-panel__body">
+          <div data-js-exhibitions-container>
+            <!-- Rendered by dashboard.js -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ────────────────────────────────────────────────────────
+         JOURNALS TAB
+    ──────────────────────────────────────────────────────── -->
+    <div class="admin-tab-content" id="tab-journals">
+      <section class="admin-panel">
+        <div class="admin-panel__header">
+          <h2 class="admin-panel__title">Journal Entries</h2>
+          <div class="admin-panel__toolbar">
+            <button class="admin-btn admin-btn-primary" data-js-add-journal>Create New Journal Entry</button>
+          </div>
+        </div>
+        <div class="admin-panel__body">
+          <div data-js-journals-container>
+            <!-- Rendered by dashboard.js -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ────────────────────────────────────────────────────────
+         ABOUT ME TAB
+    ──────────────────────────────────────────────────────── -->
+    <div class="admin-tab-content" id="tab-about">
+      <div class="settings-card">
+        <h2 class="settings-title">Edit About Me Page</h2>
+        <form class="admin-form" data-js-about-form novalidate>
+          <div class="admin-form-group">
+            <label for="about-biography-input" class="admin-label">Biography Text</label>
+            <textarea id="about-biography-input" name="about_biography" class="admin-textarea" rows="8" placeholder="Biography paragraphs..."></textarea>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="about-statement-input" class="admin-label">Artist Statement Text</label>
+            <textarea id="about-statement-input" name="about_statement" class="admin-textarea" rows="8" placeholder="Artist statement paragraphs..."></textarea>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Profile Portrait Photo</label>
+            <div class="admin-upload-zone" data-js-about-upload-zone role="button" tabindex="0">
+              <img data-js-about-image-preview src="" alt="About Me Portrait Preview" class="admin-upload-preview" hidden />
+              <div class="admin-upload-zone__icon" data-js-about-upload-icon>👤</div>
+              <p data-js-about-upload-hint>Click to upload profile photo</p>
+              <input type="file" id="about-portrait" name="about_image" accept="image/jpeg,image/png,image/webp" class="admin-upload-file-input" />
+            </div>
+          </div>
+
+          <div class="admin-modal__footer" style="padding:0; margin-top:2rem">
+            <button type="submit" class="admin-btn admin-btn-primary">Save About Me Details</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ────────────────────────────────────────────────────────
+         CONTACT INFO TAB
+    ──────────────────────────────────────────────────────── -->
+    <div class="admin-tab-content" id="tab-contact">
+      <div class="settings-card">
+        <h2 class="settings-title">Edit Contact Information</h2>
+        <form class="admin-form" data-js-contact-info-form novalidate>
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="contact-email-input" class="admin-label">Email Address</label>
+              <input type="email" id="contact-email-input" name="contact_email" class="admin-input" placeholder="e.g. artist@sitifatima.art" />
+            </div>
+            <div class="admin-form-group">
+              <label for="contact-phone-input" class="admin-label">Phone Number</label>
+              <input type="text" id="contact-phone-input" name="contact_phone" class="admin-input" placeholder="e.g. +880 1946 800 980" />
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="contact-instagram-input" class="admin-label">Instagram Link</label>
+              <input type="url" id="contact-instagram-input" name="contact_instagram" class="admin-input" placeholder="https://instagram.com/sitifatema" />
+            </div>
+            <div class="admin-form-group">
+              <label for="contact-facebook-input" class="admin-label">Facebook Link</label>
+              <input type="url" id="contact-facebook-input" name="contact_facebook" class="admin-input" placeholder="https://facebook.com/sitifatema" />
+            </div>
+          </div>
+
+          <div class="admin-modal__footer" style="padding:0; margin-top:2rem">
+            <button type="submit" class="admin-btn admin-btn-primary">Save Contact Info</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ADD / EDIT ARTWORK MODAL
+  ══════════════════════════════════════════════════════════ -->
+  <div class="admin-modal-overlay"
+       data-js-modal-overlay
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-title"
+       aria-hidden="true">
+
+    <div class="admin-modal">
+
+      <div class="admin-modal__header">
+        <h2 class="admin-modal__title" id="modal-title" data-js-modal-title>Add Artwork</h2>
+        <button class="admin-modal__close"
+                data-js-modal-close
+                aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+               aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1l16 16M17 1L1 17"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Artwork form -->
+      <form class="admin-form"
+            data-js-artwork-form
+            novalidate
+            aria-label="Artwork details">
+
+        <!-- Row 1: Title + Medium -->
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="art-title" class="admin-label">Title <span aria-hidden="true">*</span></label>
+            <input type="text" id="art-title" name="title"
+                   class="admin-input" placeholder="Artwork title"
+                   required aria-required="true" />
+          </div>
+          <div class="admin-form-group">
+            <label for="art-medium" class="admin-label">Medium</label>
+            <input type="text" id="art-medium" name="medium"
+                   class="admin-input" placeholder="e.g. Oil on Canvas" />
+          </div>
+        </div>
+
+        <!-- Row 2: Series Selection + Year -->
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+              <label for="art-series" class="admin-label" style="margin-bottom:0">Series / Collection</label>
+              <button type="button" id="btn-quick-new-series" style="background:none; border:none; color:var(--admin-gold, #C9A96E); font-size:0.8rem; cursor:pointer; text-decoration:underline;">+ New Series</button>
+            </div>
+            <select id="art-series" name="series_id" class="admin-select" data-js-art-series-select>
+              <option value="">— General Collection —</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="art-year" class="admin-label">Year</label>
+            <input type="number" id="art-year" name="year"
+                   class="admin-input" placeholder="2025"
+                   min="1900" max="2099" />
+          </div>
+        </div>
+
+        <!-- Row 3: Dimensions + Price -->
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="art-dimensions" class="admin-label">Dimensions</label>
+            <input type="text" id="art-dimensions" name="dimensions"
+                   class="admin-input" placeholder='e.g. 24" × 36" (or keep size field)' />
+            <input type="hidden" id="art-size" name="size" /> <!-- legacy compatibility fallback -->
+          </div>
+          <div class="admin-form-group">
+            <label for="art-price" class="admin-label">Price</label>
+            <input type="text" id="art-price" name="price"
+                   class="admin-input" placeholder="e.g. $1,200 or NFS" />
+          </div>
+        </div>
+
+        <!-- Row 4: Status + Category -->
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="art-status" class="admin-label">Status</label>
+            <select id="art-status" name="status" class="admin-select">
+              <option value="Available">Available</option>
+              <option value="Sold">Sold</option>
+              <option value="Private Collection">Private Collection</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+              <label for="art-category" class="admin-label" style="margin-bottom:0">Category</label>
+              <button type="button" id="btn-toggle-category-custom" style="background:none; border:none; color:var(--admin-gold, #C9A96E); font-size:0.8rem; cursor:pointer; text-decoration:underline;">+ Add Custom</button>
+            </div>
+            <div id="art-category-container">
+              <select id="art-category" name="category" class="admin-select" data-js-art-category-select>
+                <option value="">— Select category —</option>
+                <option value="oil-on-canvas">Oil on Canvas</option>
+                <option value="watercolor">Watercolor</option>
+                <option value="mixed-medium">Mixed Medium</option>
+                <option value="sculpture">Sculpture</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5: Edition -->
+        <div class="admin-form-group">
+          <label for="art-edition" class="admin-label">Edition</label>
+          <input type="text" id="art-edition" name="edition" class="admin-input" placeholder="e.g. Original, Limited Edition 1 of 10" />
+        </div>
+
+        <!-- Concept -->
+        <div class="admin-form-group">
+          <label for="art-concept" class="admin-label">Artwork Concept</label>
+          <textarea id="art-concept" name="concept" class="admin-textarea" rows="2" placeholder="The conceptual/artistic thought behind the artwork…"></textarea>
+        </div>
+
+
+        <!-- Exhibition History -->
+        <div class="admin-form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+            <label class="admin-label" style="margin-bottom:0">Exhibition History</label>
+            <span style="font-size:0.78rem; color:var(--admin-text-muted, #7A7A9A)">Select from Exhibition List</span>
+          </div>
+          <div id="art-exhibitions-container" class="admin-multi-select-box" style="max-height: 160px; overflow-y: auto; background: var(--admin-surface, #16162A); border: 1px solid var(--admin-border, rgba(255,255,255,0.07)); border-radius: var(--admin-radius-sm, 4px); padding: 0.5rem 0.75rem;">
+            <p style="font-size:0.85rem; color:var(--admin-text-muted)">Loading exhibitions list...</p>
+          </div>
+          <input type="hidden" id="art-exhibitions-hidden" name="exhibition_history" />
+        </div>
+
+        <!-- Image upload -->
+        <div class="admin-form-group">
+          <label class="admin-label">Image</label>
+          <div class="admin-upload-zone"
+               data-js-upload-zone
+               role="button"
+               tabindex="0"
+               aria-label="Upload artwork image">
+            <!-- Preview — hidden until image is chosen -->
+            <img data-js-image-preview
+                 src=""
+                 alt="Preview of selected artwork"
+                 class="admin-upload-preview"
+                 hidden />
+            <div class="admin-upload-zone__icon" aria-hidden="true" data-js-upload-icon>🖼</div>
+            <p data-js-upload-hint>Click or drag an image here</p>
+            <input type="file"
+                   id="art-image"
+                   name="image"
+                   data-js-image-input
+                   accept="image/jpeg,image/png,image/webp"
+                   class="admin-upload-file-input"
+                   aria-label="Choose artwork image file" />
+          </div>
+        </div>
+
+        <!-- Featured toggle -->
+        <div class="admin-form-group admin-form-group--inline">
+          <label class="admin-label admin-label--inline">
+            <input type="checkbox" id="art-featured" name="featured"
+                   class="admin-checkbox" />
+            <span>Feature on homepage</span>
+          </label>
+        </div>
+
+        <!-- Modal footer with submit -->
+        <div class="admin-modal__footer">
+          <button type="button"
+                  class="admin-btn admin-btn-secondary"
+                  data-js-modal-close
+                  aria-label="Discard and close">
+            Cancel
+          </button>
+          <button type="submit"
+                  class="admin-btn admin-btn-primary"
+                  data-js-modal-submit
+                  aria-busy="false">
+            Save Artwork
+          </button>
+        </div>
+
+      </form>
+      <!-- /admin-form -->
+
+    </div>
+    <!-- /admin-modal -->
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ADD / EDIT SERIES MODAL
+  ══════════════════════════════════════════════════════════ -->
+  <div class="admin-modal-overlay" data-js-series-modal-overlay role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="admin-modal">
+      <div class="admin-modal__header">
+        <h2 class="admin-modal__title" data-js-series-modal-title>Create Series</h2>
+        <button class="admin-modal__close" data-js-series-modal-close>&times;</button>
+      </div>
+      <form class="admin-form" data-js-series-form novalidate>
+        <div class="admin-form-group">
+          <label for="series-title" class="admin-label">Series Title <span aria-hidden="true">*</span></label>
+          <input type="text" id="series-title" name="title" class="admin-input" placeholder="e.g. Barrier" required />
+        </div>
+        <div class="admin-form-group">
+          <label for="series-concept" class="admin-label">Series Concept</label>
+          <textarea id="series-concept" name="concept" class="admin-textarea" rows="4" placeholder="Conceptual statement for the series..."></textarea>
+        </div>
+        <div class="admin-modal__footer">
+          <button type="button" class="admin-btn admin-btn-secondary" data-js-series-modal-close>Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Save Series</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ADD / EDIT EXHIBITION MODAL
+  ══════════════════════════════════════════════════════════ -->
+  <div class="admin-modal-overlay" data-js-exhibition-modal-overlay role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="admin-modal">
+      <div class="admin-modal__header">
+        <h2 class="admin-modal__title" data-js-exhibition-modal-title>Add Exhibition</h2>
+        <button class="admin-modal__close" data-js-exhibition-modal-close>&times;</button>
+      </div>
+      <form class="admin-form" data-js-exhibition-form novalidate>
+        <div class="admin-form-group">
+          <label for="ex-title" class="admin-label">Exhibition Title <span aria-hidden="true">*</span></label>
+          <input type="text" id="ex-title" name="title" class="admin-input" placeholder="e.g. Roots of Mysticism" required />
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="ex-year" class="admin-label">Year <span aria-hidden="true">*</span></label>
+            <input type="number" id="ex-year" name="year" class="admin-input" placeholder="e.g. 2025" required min="1900" max="2099" />
+          </div>
+          <div class="admin-form-group">
+            <label for="ex-type" class="admin-label">Exhibition Type</label>
+            <select id="ex-type" name="type" class="admin-select">
+              <option value="Solo">Solo</option>
+              <option value="Group">Group</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="ex-status" class="admin-label">Status</label>
+            <select id="ex-status" name="status" class="admin-select">
+              <option value="Past">Past</option>
+              <option value="Current">Current</option>
+              <option value="Upcoming">Upcoming</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="ex-location" class="admin-label">Location / Gallery</label>
+            <input type="text" id="ex-location" name="location" class="admin-input" placeholder="e.g. Faculty of Fine Arts Gallery, Dhaka" />
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="ex-description" class="admin-label">Description / Details</label>
+          <textarea id="ex-description" name="description" class="admin-textarea" rows="3" placeholder="Additional details or co-exhibitors..."></textarea>
+        </div>
+
+        <div class="admin-modal__footer">
+          <button type="button" class="admin-btn admin-btn-secondary" data-js-exhibition-modal-close>Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Save Exhibition</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ADD / EDIT JOURNAL MODAL
+  ══════════════════════════════════════════════════════════ -->
+  <div class="admin-modal-overlay"
+       data-js-journal-modal-overlay
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="journal-modal-title"
+       aria-hidden="true">
+
+    <div class="admin-modal">
+      <div class="admin-modal__header">
+        <h2 class="admin-modal__title" id="journal-modal-title" data-js-journal-modal-title>Create Journal Entry</h2>
+        <button class="admin-modal__close" data-js-journal-modal-close aria-label="Close modal">&times;</button>
+      </div>
+
+      <form class="admin-form" data-js-journal-form novalidate>
+        <input type="hidden" name="journal_id" id="journal-id-input" />
+
+        <div class="admin-form-group">
+          <label for="journal-title-input" class="admin-label">Title <span aria-hidden="true">*</span></label>
+          <input type="text" id="journal-title-input" name="title" class="admin-input" placeholder="e.g. Reflections on Studio Work in Monsoon" required />
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="journal-date-input" class="admin-label">Publish Date</label>
+            <input type="date" id="journal-date-input" name="created_at" class="admin-input" />
+          </div>
+          <div class="admin-form-group">
+            <label for="journal-published-input" class="admin-label">Status</label>
+            <select id="journal-published-input" name="published" class="admin-select">
+              <option value="1">Published</option>
+              <option value="0">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="journal-tags-input" class="admin-label">Tags (comma separated)</label>
+          <input type="text" id="journal-tags-input" name="tags" class="admin-input" placeholder="e.g. Studio, Process, Oil Painting" />
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Cover Image (Optional)</label>
+          <div class="admin-upload-zone" data-js-journal-upload-zone role="button" tabindex="0">
+            <img data-js-journal-image-preview src="" alt="Cover Image Preview" class="admin-upload-preview" hidden />
+            <div class="admin-upload-zone__icon" data-js-journal-upload-icon>🖼️</div>
+            <p data-js-journal-upload-hint>Click to upload cover photo</p>
+            <input type="file" id="journal-cover-input" name="cover_image" accept="image/jpeg,image/png,image/webp" class="admin-upload-file-input" />
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="journal-body-input" class="admin-label">Content / Body Text</label>
+          <textarea id="journal-body-input" name="body" class="admin-textarea" rows="10" placeholder="Write your journal entry here..."></textarea>
+        </div>
+
+        <div class="admin-modal__footer">
+          <button type="button" class="admin-btn admin-btn-secondary" data-js-journal-modal-close>Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary">Save Journal Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       DELETE CONFIRMATION MODAL
+  ══════════════════════════════════════════════════════════ -->
+  <div class="admin-modal-overlay"
+       data-js-confirm-overlay
+       role="alertdialog"
+       aria-modal="true"
+       aria-labelledby="confirm-title"
+       aria-describedby="confirm-body"
+       aria-hidden="true">
+
+    <div class="admin-modal admin-modal--narrow">
+
+      <div class="admin-modal__header">
+        <h2 class="admin-modal__title" id="confirm-title">Delete Item</h2>
+      </div>
+
+      <div class="admin-confirm-body">
+        <div class="admin-confirm-icon" aria-hidden="true">🗑</div>
+        <p id="confirm-body" data-js-confirm-body>
+          Are you sure you want to delete this item? This action cannot be undone.
+        </p>
+      </div>
+
+      <div class="admin-modal__footer">
+        <button class="admin-btn admin-btn-secondary"
+                data-js-confirm-cancel
+                aria-label="Cancel deletion">
+          Cancel
+        </button>
+        <button class="admin-btn admin-btn-danger"
+                data-js-confirm-ok
+                aria-label="Confirm deletion">
+          Delete
+        </button>
+      </div>
+
+    </div>
+    <!-- /admin-modal -->
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TOAST CONTAINER (populated by toast.js at runtime)
+  ══════════════════════════════════════════════════════════ -->
+  <div class="admin-toast-container"
+       role="region"
+       aria-live="polite"
+       aria-label="Notifications">
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════════════════ -->
+  <script type="module" src="../js/api.js"></script>
+  <script type="module" src="../js/cursor.js"></script>
+  <script type="module" src="../js/admin/dashboard.js"></script>
+
+</body>
+</html>
+

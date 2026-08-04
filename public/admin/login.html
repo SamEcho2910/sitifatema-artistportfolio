@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO — noindex: admin pages should not appear in search -->
+  <title>Admin Login — Siti Fatima</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Fonts — Playfair Display for brand mark -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+  <!-- Admin CSS only — no public site styles bleed in -->
+  <link rel="stylesheet" href="../css/admin.css" />
+
+  <link rel="icon" href="../img/favicon.ico" type="image/x-icon" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+       LOGIN PAGE WRAPPER
+  ══════════════════════════════════════════════════════════ -->
+  <div class="admin-login-page" role="main">
+
+    <div class="admin-login-card" role="region" aria-labelledby="login-brand">
+
+      <!-- ── Card header ──────────────────────────────────── -->
+      <header class="admin-login-header">
+        <span class="admin-login-brand" id="login-brand">Siti Fatima</span>
+        <span class="admin-login-subtitle">Admin Panel</span>
+        <div class="admin-login-divider" aria-hidden="true"></div>
+      </header>
+
+      <!-- ── Login form ────────────────────────────────────── -->
+      <form class="admin-login-form"
+            data-js-login-form
+            novalidate
+            aria-label="Admin login">
+
+        <!-- Error banner — hidden until JS shows it -->
+        <div class="admin-login-error"
+             data-js-login-error
+             role="alert"
+             aria-live="assertive"
+             hidden>
+          <span aria-hidden="true">⚠</span>
+          <span></span>
+        </div>
+
+        <!-- Username -->
+        <div class="admin-login-group">
+          <label for="admin-username" class="admin-login-label">
+            Username
+          </label>
+          <input
+            type="text"
+            id="admin-username"
+            name="username"
+            data-js-username
+            class="admin-login-input"
+            placeholder="Enter username"
+            autocomplete="username"
+            required
+            aria-required="true" />
+        </div>
+
+        <!-- Password (with show/hide toggle) -->
+        <div class="admin-login-group">
+          <label for="admin-password" class="admin-login-label">
+            Password
+          </label>
+          <div class="admin-login-pw-wrap">
+            <input
+              type="password"
+              id="admin-password"
+              name="password"
+              data-js-password
+              class="admin-login-input"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+              aria-required="true" />
+
+            <!-- Show/hide toggle -->
+            <button type="button"
+                    class="admin-pw-toggle"
+                    data-js-pw-toggle
+                    aria-label="Show password"
+                    aria-pressed="false"
+                    title="Toggle password visibility">
+
+              <!-- Eye open (shown when password is hidden) -->
+              <svg data-js-eye-open width="18" height="18" viewBox="0 0 24 24"
+                   fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"
+                      stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3"
+                        stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+
+              <!-- Eye closed (hidden by default, shown when password is visible) -->
+              <svg data-js-eye-closed width="18" height="18" viewBox="0 0 24 24"
+                   fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                   hidden>
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"
+                      stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"
+                      stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="1" y1="1" x2="23" y2="23"
+                      stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round"/>
+              </svg>
+
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                class="admin-login-btn"
+                data-js-login-submit
+                aria-busy="false">
+          Login
+        </button>
+
+      </form>
+
+      <!-- ── Card footer ───────────────────────────────────── -->
+      <footer class="admin-login-footer">
+        <a href="../index.html">&larr; Back to portfolio</a>
+      </footer>
+
+    </div>
+    <!-- /admin-login-card -->
+
+  </div>
+  <!-- /admin-login-page -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       JAVASCRIPT
+       auth.js handles: redirect-if-authed, form submit,
+       password toggle, and inline error display.
+  ══════════════════════════════════════════════════════════ -->
+  <script type="module" src="../js/api.js"></script>
+  <script type="module" src="../js/cursor.js"></script>
+  <script type="module" src="../js/admin/auth.js"></script>
+
+</body>
+</html>
+

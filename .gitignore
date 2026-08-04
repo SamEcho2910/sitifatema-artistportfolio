@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# SQLite database file
+server/database/*.db
+server/database/*.db-wal
+server/database/*.db-shm
+
+# Original uncompressed artwork images (backed up locally, not deployed)
+server/uploads/originals/
+
+# Uploaded images (allow tracking them so they deploy)
+# server/uploads/*
+# !server/uploads/.gitkeep
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.node/
+setup-node.ps1
+
