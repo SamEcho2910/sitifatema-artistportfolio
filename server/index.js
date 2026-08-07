@@ -4,6 +4,8 @@ const cors = require('cors');
 const path = require('path');
 const os = require('os');
 
+const compression = require('compression');
+
 const config = require('./config');
 const { initializeSchema } = require('./database/schema');
 const { seed } = require('./database/seed');
@@ -16,6 +18,9 @@ const journalsRoutes = require('./routes/journals.routes');
 
 const app = express();
 app.set('trust proxy', 1);
+
+// Enable HTTP response Gzip/Brotli compression
+app.use(compression());
 
 function getLocalIpAddresses() {
   const interfaces = os.networkInterfaces();

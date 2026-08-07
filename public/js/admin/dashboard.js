@@ -116,7 +116,9 @@ function renderListRow(art, index, total) {
 function renderGrid(container) {
   container.innerHTML = '';
   container.className = 'admin-artwork-grid';
-  artworks.forEach(art => container.appendChild(renderGalleryCard(art)));
+  const frag = document.createDocumentFragment();
+  artworks.forEach(art => frag.appendChild(renderGalleryCard(art)));
+  container.appendChild(frag);
 }
 
 function renderList(container) {
@@ -127,7 +129,9 @@ function renderList(container) {
       <th>Image</th><th>Title</th><th>Category</th><th>Year</th><th>Status</th><th>Actions</th>
     </tr></thead>`;
   const tbody = document.createElement('tbody');
-  artworks.forEach((art, i) => tbody.appendChild(renderListRow(art, i, artworks.length)));
+  const frag = document.createDocumentFragment();
+  artworks.forEach((art, i) => frag.appendChild(renderListRow(art, i, artworks.length)));
+  tbody.appendChild(frag);
   table.appendChild(tbody);
 
   container.innerHTML = '';
@@ -236,6 +240,7 @@ function renderSeries() {
     return;
   }
 
+  const frag = document.createDocumentFragment();
   seriesList.forEach(s => {
     const item = document.createElement('div');
     item.className = 'admin-list-item';
@@ -249,8 +254,9 @@ function renderSeries() {
         <button class="admin-btn admin-btn-danger admin-btn-icon" data-js-series-delete="${s.id}">✕</button>
       </div>
     `;
-    container.appendChild(item);
+    frag.appendChild(item);
   });
+  container.appendChild(frag);
 }
 
 function bindSeriesEvents() {

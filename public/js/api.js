@@ -15,10 +15,10 @@ function getAuthHeaders() {
 // ── Core request wrapper ─────────────────────────────────────────────────────
 
 async function request(endpoint, options = {}) {
-  const { body, isFormData = false, ...rest } = options;
+  const { body, isFormData = false, bypassCache = false, ...rest } = options;
   const method = (rest.method || 'GET').toUpperCase();
   const sep = endpoint.includes('?') ? '&' : '?';
-  const url = method === 'GET' ? `${API_BASE}${endpoint}${sep}_t=${Date.now()}` : `${API_BASE}${endpoint}`;
+  const url = (method === 'GET' && bypassCache) ? `${API_BASE}${endpoint}${sep}_t=${Date.now()}` : `${API_BASE}${endpoint}`;
 
   const headers = {
     ...getAuthHeaders(),

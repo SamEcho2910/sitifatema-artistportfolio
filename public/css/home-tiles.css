@@ -1,16 +1,5 @@
-/* =============================================================
-   home-tiles.css — Home page styles (Artflow Demo-01 style)
-   ============================================================= */
-
-/* Hide standard layout components on home page */
+/* Hide navigation bar on landing page */
 body[data-js-page="home"] .nav-bar {
-  opacity: 0;
-  pointer-events: none;
-  visibility: hidden;
-}
-
-body[data-js-page="home"] .footer,
-body[data-js-page="home"] .back-to-top {
   display: none !important;
 }
 

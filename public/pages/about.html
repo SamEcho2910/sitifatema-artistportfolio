@@ -60,9 +60,6 @@
   <!-- Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Grain overlay -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-
   <!-- ══════════════════════════════════════════════════════════
        MOBILE NAV OVERLAY
   ══════════════════════════════════════════════════════════ -->
@@ -84,30 +81,30 @@
   <!-- ══════════════════════════════════════════════════════════
        NAVIGATION BAR
   ══════════════════════════════════════════════════════════ -->
-  <nav class="nav-bar scrolled" data-js-navbar aria-label="Main navigation">
+  <nav class="nav-bar" data-js-navbar aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Siti Fatima — home">
+        Siti Fatima
+      </a>
 
-    <a href="../index.html" class="nav-logo" aria-label="Siti Fatima — home">
-      Siti Fatima
-    </a>
+      <ul class="nav-links" role="list" aria-label="Site pages">
+        <li><a href="../index.html" data-js-nav-link>Home</a></li>
+        <li><a href="../pages/about.html" data-js-nav-link class="active" aria-current="page">About Me</a></li>
+        <li><a href="../pages/work.html" data-js-nav-link>Gallery</a></li>
+        <li><a href="../pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
+        <li><a href="../pages/journals.html" data-js-nav-link>Journals</a></li>
+        <li><a href="../pages/contact.html" data-js-nav-link>Contact</a></li>
+      </ul>
 
-    <ul class="nav-links" role="list" aria-label="Site pages">
-      <li><a href="../index.html" data-js-nav-link>Home</a></li>
-      <li><a href="../pages/about.html" data-js-nav-link class="active" aria-current="page">About Me</a></li>
-      <li><a href="../pages/work.html" data-js-nav-link>Gallery</a></li>
-      <li><a href="../pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
-      <li><a href="../pages/journals.html" data-js-nav-link>Journals</a></li>
-      <li><a href="../pages/contact.html" data-js-nav-link>Contact</a></li>
-    </ul>
-
-    <div class="nav-controls">
-      <button class="hamburger" data-js-hamburger aria-label="Open navigation menu" aria-expanded="false"
-        aria-controls="mobile-nav">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
+      <div class="nav-controls">
+        <button class="hamburger" data-js-hamburger aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="mobile-nav">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-
   </nav>
 
   <!-- ══════════════════════════════════════════════════════════
@@ -243,7 +240,7 @@
   <footer class="footer" role="contentinfo">
     <div class="footer-inner">
       <p>&copy; <span class="copyright-year">2026</span> Siti Fatima. All rights reserved.</p>
-      <p>Crafted with ♥</p>
+      <p class="footer-credit">Designed & developed by voodoovoid.</p>
     </div>
   </footer>
 

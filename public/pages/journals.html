@@ -54,7 +54,7 @@
 
     .journals-hero {
       background: var(--color-bg-dark, #111118);
-      padding: 7rem 2rem 4rem;
+      padding: 7.5rem 2.5rem 3.5rem;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -100,19 +100,24 @@
     /* ── Journal Cards Grid ───────────────────────────────────── */
 
     .journals-section {
-      padding: 5rem 2rem;
+      padding: 0 2.5rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
       background: var(--color-cream, #F9F6F0);
     }
 
     .journals-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
+      columns: 3 320px;
+      column-gap: 1.8rem;
+      max-width: 1400px;
       margin: 0 auto;
     }
 
     .journal-card {
+      break-inside: avoid;
+      margin-bottom: 1.8rem;
+      display: inline-block;
+      width: 100%;
       background: #fff;
       border-radius: 0.75rem;
       overflow: hidden;
@@ -121,8 +126,6 @@
       transition: transform 0.32s cubic-bezier(.22,1,.36,1),
                   box-shadow 0.32s cubic-bezier(.22,1,.36,1);
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
     }
 
     .journal-card:hover {
@@ -438,9 +441,6 @@
   <!-- Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Grain overlay -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-
   <!-- ══════════════════════════════════════════════════════════
        MOBILE NAV OVERLAY
   ══════════════════════════════════════════════════════════ -->
@@ -463,42 +463,44 @@
        NAVIGATION BAR
   ══════════════════════════════════════════════════════════ -->
   <nav class="nav-bar" data-js-navbar aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Siti Fatima — home">
+        Siti Fatima
+      </a>
 
-    <a href="../index.html" class="nav-logo" aria-label="Siti Fatima — home">
-      Siti Fatima
-    </a>
+      <ul class="nav-links" role="list" aria-label="Site pages">
+        <li><a href="../index.html"             data-js-nav-link>Home</a></li>
+        <li><a href="../pages/about.html"       data-js-nav-link>About Me</a></li>
+        <li><a href="../pages/work.html"        data-js-nav-link>Gallery</a></li>
+        <li><a href="../pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
+        <li><a href="../pages/journals.html"    data-js-nav-link class="active" aria-current="page">Journals</a></li>
+        <li><a href="../pages/contact.html"     data-js-nav-link>Contact</a></li>
+      </ul>
 
-    <ul class="nav-links" role="list" aria-label="Site pages">
-      <li><a href="../index.html"             data-js-nav-link>Home</a></li>
-      <li><a href="../pages/about.html"       data-js-nav-link>About Me</a></li>
-      <li><a href="../pages/work.html"        data-js-nav-link>Gallery</a></li>
-      <li><a href="../pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
-      <li><a href="../pages/journals.html"    data-js-nav-link class="active" aria-current="page">Journals</a></li>
-      <li><a href="../pages/contact.html"     data-js-nav-link>Contact</a></li>
-    </ul>
-
-    <div class="nav-controls">
-      <button class="hamburger"
-              data-js-hamburger
-              aria-label="Open navigation menu"
-              aria-expanded="false"
-              aria-controls="mobile-nav">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
+      <div class="nav-controls">
+        <button class="hamburger"
+                data-js-hamburger
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-nav">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-
   </nav>
 
   <!-- ══════════════════════════════════════════════════════════
        HERO
   ══════════════════════════════════════════════════════════ -->
-  <header class="journals-hero" role="banner">
-    <span class="journals-hero__label">From the Studio</span>
-    <h1>Journals</h1>
-    <p class="journals-hero__subtitle">
-      Reflections on process, colour, travel, and the quiet work of making art.
+  <header class="page-header-split" role="banner">
+    <div class="page-header-split-left">
+      <span class="section-label">From the Studio</span>
+      <h1>Journals</h1>
+    </div>
+    <p class="intro">
+      Reflections on process, colour, travel, and the quiet work of making art in the studio.
     </p>
   </header>
 
@@ -507,8 +509,7 @@
   ══════════════════════════════════════════════════════════ -->
   <main id="main-content">
 
-    <section class="journals-section" aria-labelledby="journals-heading">
-      <h2 id="journals-heading" class="sr-only">Journal Entries</h2>
+    <section class="journals-section">
 
       <!-- Loading state (replaced by JS) -->
       <div data-js-journals-root>
@@ -528,7 +529,7 @@
   <footer class="footer" role="contentinfo">
     <div class="footer-inner">
       <p>&copy; <span class="copyright-year">2026</span> Siti Fatima. All rights reserved.</p>
-      <p>Crafted with ♥</p>
+      <p class="footer-credit">Designed & developed by voodoovoid.</p>
     </div>
   </footer>
 

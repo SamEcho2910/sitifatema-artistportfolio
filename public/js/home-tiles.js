@@ -77,11 +77,13 @@ class HomeTiles {
     this.container.innerHTML = '';
     this._pieceData = [];
 
+    const fragment = document.createDocumentFragment();
+
     // Seamless single background layer for assembled state
     const singleBg = document.createElement('div');
     singleBg.className = 'pieces-bg';
     singleBg.style.backgroundImage = `url("${this.bgImage}")`;
-    this.container.appendChild(singleBg);
+    fragment.appendChild(singleBg);
     this.singleBg = singleBg;
 
     const centerX = (this.cols - 1) / 2; // 2.5
@@ -137,9 +139,11 @@ class HomeTiles {
         // Store enter delay for use in playEntrance()
         this._pieceData.push({ piece, enterDelay });
 
-        this.container.appendChild(piece);
+        fragment.appendChild(piece);
       }
     }
+
+    this.container.appendChild(fragment);
   }
 
   // ─────────────────────────────────────────────────────────────

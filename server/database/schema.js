@@ -13,6 +13,9 @@ function getDb() {
 
     db = new DatabaseSync(config.DB_PATH);
     db.exec("PRAGMA journal_mode = WAL");
+    db.exec("PRAGMA synchronous = NORMAL");
+    db.exec("PRAGMA temp_store = MEMORY");
+    db.exec("PRAGMA cache_size = -64000");
     db.exec("PRAGMA foreign_keys = ON");
   }
   return db;
@@ -95,6 +98,13 @@ function initializeSchema() {
       created_at           TEXT    NOT NULL DEFAULT (datetime('now')),
       updated_at           TEXT    NOT NULL DEFAULT (datetime('now'))
     );
+
+    -- Performance Indexes
+    CREATE INDEX IF NOT EXISTS idx_artworks_sort ON artworks(sort_order ASC, id ASC);
+    CREATE INDEX IF NOT EXISTS idx_artworks_category ON artworks(category);
+    CREATE INDEX IF NOT EXISTS idx_artworks_featured ON artworks(featured);
+    CREATE INDEX IF NOT EXISTS idx_journals_published ON journals(published, sort_order ASC, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_journals_slug ON journals(slug);
   `);
 }
 

@@ -3,10 +3,34 @@ const path = require('path');
 const db = require('../database/schema');
 const config = require('../config');
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
+let thumbsSetCache = null;
+let thumbsCacheTime = 0;
+
+function getThumbnailsSet() {
+  const now = Date.now();
+  if (!thumbsSetCache || now - thumbsCacheTime > 5000) {
+    try {
+      const thumbsDir = path.join(config.UPLOAD_DIR, 'thumbs');
+      if (fs.existsSync(thumbsDir)) {
+        thumbsSetCache = new Set(fs.readdirSync(thumbsDir));
+      } else {
+        thumbsSetCache = new Set();
+      }
+    } catch (_err) {
+      thumbsSetCache = new Set();
+    }
+    thumbsCacheTime = now;
+  }
+  return thumbsSetCache;
+}
+
+function invalidateThumbCache() {
+  thumbsSetCache = null;
+}
 
 function removeImageFile(filename) {
   if (!filename) return;
+  invalidateThumbCache();
   const filePath = path.join(config.UPLOAD_DIR, filename);
   if (fs.existsSync(filePath)) {
     fs.unlinkSync(filePath);
@@ -16,7 +40,7 @@ function removeImageFile(filename) {
 function formatArtwork(artwork) {
   if (!artwork) return null;
   const fname = artwork.image_filename;
-  const hasThumb = fname && fs.existsSync(path.join(config.UPLOAD_DIR, 'thumbs', fname));
+  const hasThumb = fname && getThumbnailsSet().has(fname);
   return {
     ...artwork,
     imageUrl: fname ? `/uploads/${fname}` : null,

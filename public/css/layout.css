@@ -5,15 +5,15 @@
 
 /* ── Container ──────────────────────────────────────────────── */
 .container {
-  max-width: var(--max-width);
+  max-width: 1400px;
   margin:    0 auto;
-  padding:   0 var(--spacing-md);
+  padding:   0 2.5rem;
   width:     100%;
 }
 
 /* ── Section Base ───────────────────────────────────────────── */
 .section {
-  padding: 4.5rem 0;
+  padding: 3.5rem 0;
 }
 
 /* ── Section Themes ─────────────────────────────────────────── */

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="./img/favicon.svg?v=2" />
@@ -8,21 +9,23 @@
   <!-- SEO -->
   <title>Siti Fatima — Painter & Visual Artist</title>
   <meta name="description"
-        content="Explore the original paintings of Siti Fatima — a contemporary painter working in oil, watercolor, and mixed media. Based in Malaysia." />
-  <meta name="keywords" content="Siti Fatima, painter, visual artist, oil painting, watercolor, contemporary art, Malaysia" />
+    content="Explore the original paintings of Siti Fatima — a contemporary painter working in oil, watercolor, and mixed media. Based in Malaysia." />
+  <meta name="keywords"
+    content="Siti Fatima, painter, visual artist, oil painting, watercolor, contemporary art, Malaysia" />
   <meta name="author" content="Siti Fatima" />
 
   <!-- Open Graph -->
-  <meta property="og:type"        content="website" />
-  <meta property="og:title"       content="Siti Fatima — Painter & Visual Artist" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Siti Fatima — Painter & Visual Artist" />
   <meta property="og:description" content="Original paintings by Siti Fatima — oil, watercolor, and mixed media." />
-  <meta property="og:url"         content="https://sitifatema.art/" />
+  <meta property="og:url" content="https://sitifatema.art/" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500&display=swap"
-        rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
 
   <!-- CSS — load order matters -->
   <link rel="stylesheet" href="./css/variables.css" />
@@ -33,13 +36,6 @@
   <link rel="stylesheet" href="./css/animations.css" />
   <link rel="stylesheet" href="./css/pages.css" />
   <link rel="stylesheet" href="./css/home-tiles.css" />
-
-  <!-- Preload Critical CSS -->
-  <link rel="preload" href="./css/variables.css" as="style" />
-  <link rel="preload" href="./css/reset.css" as="style" />
-  <link rel="preload" href="./css/typography.css" as="style" />
-  <link rel="preload" href="./css/layout.css" as="style" />
-  <link rel="preload" href="./css/home-tiles.css" as="style" />
 
   <!-- JAVASCRIPT -->
   <script type="module" src="./js/api.js" defer></script>
@@ -60,23 +56,19 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- ══════════════════════════════════════════════════════════
-       GRAIN OVERLAY — sits on top of everything
-  ══════════════════════════════════════════════════════════ -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- ══════════════════════════════════════════════════════════
        MOBILE NAV OVERLAY — slide-in panel
   ══════════════════════════════════════════════════════════ -->
-  <div class="mobile-nav-overlay" id="mobile-nav" data-js-mobile-nav role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-overlay" id="mobile-nav" data-js-mobile-nav role="dialog" aria-modal="true"
+    aria-label="Navigation menu">
     <button class="mobile-nav-close" data-js-hamburger aria-label="Close navigation menu">&times;</button>
     <nav aria-label="Mobile navigation">
       <ul class="nav-links" role="list">
-        <li><a href="./index.html"          data-js-nav-link class="active" aria-current="page">Home</a></li>
-        <li><a href="./pages/about.html"    data-js-nav-link>About Me</a></li>
-        <li><a href="./pages/work.html"     data-js-nav-link>Gallery</a></li>
+        <li><a href="./index.html" data-js-nav-link class="active" aria-current="page">Home</a></li>
+        <li><a href="./pages/about.html" data-js-nav-link>About Me</a></li>
+        <li><a href="./pages/work.html" data-js-nav-link>Gallery</a></li>
         <li><a href="./pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
         <li><a href="./pages/journals.html" data-js-nav-link>Journals</a></li>
-        <li><a href="./pages/contact.html"  data-js-nav-link>Contact</a></li>
+        <li><a href="./pages/contact.html" data-js-nav-link>Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -85,36 +77,34 @@
        NAVIGATION BAR
   ══════════════════════════════════════════════════════════ -->
   <nav class="nav-bar" data-js-navbar aria-label="Main navigation">
+    <div class="nav-inner">
+      <!-- Logo / Site Name -->
+      <a href="./index.html" class="nav-logo" aria-label="Siti Fatima — home">
+        Siti Fatima
+      </a>
 
-    <!-- Logo / Site Name -->
-    <a href="./index.html" class="nav-logo" aria-label="Siti Fatima — home">
-      Siti Fatima
-    </a>
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" role="list" aria-label="Site pages">
+        <li><a href="./index.html" data-js-nav-link class="active" aria-current="page">Home</a></li>
+        <li><a href="./pages/about.html" data-js-nav-link>About Me</a></li>
+        <li><a href="./pages/work.html" data-js-nav-link>Gallery</a></li>
+        <li><a href="./pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
+        <li><a href="./pages/journals.html" data-js-nav-link>Journals</a></li>
+        <li><a href="./pages/contact.html" data-js-nav-link>Contact</a></li>
+      </ul>
 
-    <!-- Desktop Nav Links -->
-    <ul class="nav-links" role="list" aria-label="Site pages">
-      <li><a href="./index.html"             data-js-nav-link class="active" aria-current="page">Home</a></li>
-      <li><a href="./pages/about.html"       data-js-nav-link>About Me</a></li>
-      <li><a href="./pages/work.html"        data-js-nav-link>Gallery</a></li>
-      <li><a href="./pages/exhibitions.html" data-js-nav-link>Exhibitions</a></li>
-      <li><a href="./pages/journals.html"    data-js-nav-link>Journals</a></li>
-      <li><a href="./pages/contact.html"     data-js-nav-link>Contact</a></li>
-    </ul>
+      <!-- Right Controls -->
+      <div class="nav-controls">
 
-    <!-- Right Controls -->
-    <div class="nav-controls">
+        <!-- Hamburger (mobile only) -->
+        <button class="hamburger" data-js-hamburger aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="mobile-nav">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
 
-      <!-- Hamburger (mobile only) -->
-      <button class="hamburger"
-              data-js-hamburger
-              aria-label="Open navigation menu"
-              aria-expanded="false"
-              aria-controls="mobile-nav">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
-
+      </div>
     </div>
   </nav>
 
@@ -130,7 +120,7 @@
       <div class="home-tiles">
         <!-- 7x6 Image Grid (populated dynamically by home-tiles.js) -->
         <div class="pieces" data-js-pieces></div>
-        
+
         <!-- Ambient Overlay for depth -->
         <div class="tiles-overlay" aria-hidden="true"></div>
 
@@ -150,25 +140,22 @@
       <!-- Social links — bottom left -->
       <ul class="social-links hero__socials" role="list" aria-label="Social media links">
         <li>
-          <a href="https://instagram.com/sitifatema"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Siti Fatima on Instagram">
+          <a href="https://instagram.com/sitifatema" target="_blank" rel="noopener noreferrer"
+            aria-label="Siti Fatima on Instagram">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"
-                 xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
             </svg>
           </a>
         </li>
         <li>
-          <a href="mailto:hello@sitifatema.art"
-             aria-label="Email Siti Fatima">
+          <a href="mailto:hello@sitifatema.art" aria-label="Email Siti Fatima">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"
-                 xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M2 8l10 7 10-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.5" />
+              <path d="M2 8l10 7 10-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
             </svg>
           </a>
         </li>
@@ -200,26 +187,16 @@
 
   </main>
 
-  <!-- ══════════════════════════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════════════════════════ -->
-  <footer class="footer" role="contentinfo">
-    <div class="footer-inner">
-      <p>&copy; <span class="copyright-year">2026</span> Siti Fatima. All rights reserved.</p>
-      <p>Crafted with ♥</p>
-    </div>
-  </footer>
+
 
   <!-- Back to Top -->
-  <button class="back-to-top btn-circle"
-          data-js-back-to-top
-          aria-label="Back to top">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
-         xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 13V3M8 3L3 8M8 3l5 5" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round"/>
+  <button class="back-to-top btn-circle" data-js-back-to-top aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 13V3M8 3L3 8M8 3l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" />
     </svg>
   </button>
 
 </body>
+
 </html>

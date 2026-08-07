@@ -1,4 +1,4 @@
-# 🌐 VPS Deployment Guide — Siti Fatema Portfolio
+# 🌐 VPS Deployment Guide — Siti Fatima Portfolio
 
 This directory is fully configured for deployment on any Linux Virtual Private Server (VPS) running **Ubuntu 22.04 / 24.04** or **Debian 12+**.
 
@@ -73,11 +73,3 @@ Run Certbot to automatically configure SSL certificates for HTTPS:
 ```bash
 sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 ```
-
----
-
-## 🛠️ Helpful PM2 Management Commands
-
-- View live status: `npm run pm2:logs`
-- Restart app: `npm run pm2:restart`
-- Stop app: `npm run pm2:stop`
