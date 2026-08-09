@@ -14,6 +14,21 @@
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
     rel="stylesheet" />
 
+  <!-- CSS — load order matches all pages -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="../js/navigation.js" defer></script>
+  <script type="module" src="../js/animations.js" defer></script>
+  <script type="module" src="../js/sound.js" defer></script>
+  <script type="module" src="../js/app.js?v=4" defer></script>
+
   <style>
     /* ── Reset & Base ──────────────────────────────────────── */
     *,
@@ -741,6 +756,23 @@
       color: var(--gold);
     }
 
+    /* Artwork card return highlight animation */
+    @keyframes artworkReturnGlow {
+      0% {
+        box-shadow: 0 0 0 3px var(--gold), 0 12px 35px rgba(201, 169, 110, 0.5);
+        transform: scale(1.02);
+      }
+      100% {
+        box-shadow: none;
+        transform: scale(1);
+      }
+    }
+
+    .artwork-return-highlight {
+      animation: artworkReturnGlow 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      z-index: 5;
+    }
+
     /* Series scroll indicator */
     .scroll-indicator {
       position: fixed;
@@ -1372,23 +1404,6 @@
       white-space: nowrap;
     }
 
-    /* ── Mobile Overlay Nav ────────────────────────────────── */
-    .mobile-overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--cream);
-      z-index: 2000;
-      padding: 6rem 2.5rem;
-      transform: translateX(100%);
-      visibility: hidden;
-      transition: transform var(--t-slow), visibility var(--t-slow);
-    }
-
-    .mobile-overlay.open {
-      transform: translateX(0);
-      visibility: visible;
-    }
-
     /* Skip to Content Link */
     .skip-link {
       position: absolute;
@@ -1412,56 +1427,6 @@
       top: 0;
       outline: 2px solid var(--gold, #C9A96E);
       outline-offset: -2px;
-    }
-
-    .mobile-overlay nav ul {
-      list-style: none;
-    }
-
-    .mobile-overlay nav ul li {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .mobile-overlay nav ul li a {
-      display: block;
-      font-family: var(--font-h);
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      padding: 1.2rem 0;
-      letter-spacing: -0.02em;
-      transition: color var(--t-fast), padding-left var(--t-fast);
-    }
-
-    .mobile-overlay nav ul li a:hover {
-      color: var(--gold);
-      padding-left: 0.5rem;
-    }
-
-    .mobile-close {
-      position: absolute;
-      top: 1.5rem;
-      right: 2rem;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      background: none;
-      color: var(--text);
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
-      z-index: 10;
-    }
-
-    .mobile-close:hover {
-      border-color: var(--gold);
-      background: var(--gold);
-      color: var(--dark);
     }
 
     /* ── Scroll to top ─────────────────────────────────────── */
@@ -1520,15 +1485,18 @@
     }
 
     /* ── Responsive ────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .nav-links {
-        display: none;
+    @media (max-width: 768px) {
+      .nav-bar .nav-inner > .nav-links,
+      .nav .nav-inner > .nav-links {
+        display: none !important;
       }
 
       .hamburger {
-        display: flex;
+        display: flex !important;
       }
+    }
 
+    @media (max-width: 900px) {
       .series-index-header {
         grid-template-columns: 1fr;
         padding: 2.5rem 1.5rem 2rem;
@@ -1637,38 +1605,42 @@
   <!-- Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Mobile Overlay Nav -->
-  <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation">
-    <button class="mobile-close" id="mobile-close" aria-label="Close">✕</button>
-    <nav>
-      <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="./about.html">About Me</a></li>
-        <li><a href="./work.html" class="active">Gallery</a></li>
-        <li><a href="./exhibitions.html">Exhibitions</a></li>
-        <li><a href="./journals.html">Journals</a></li>
-        <li><a href="./contact.html">Contact</a></li>
+  <!-- ══════════════════════════════════════════════════════════
+       MOBILE NAV OVERLAY — slide-in panel
+  ══════════════════════════════════════════════════════════ -->
+  <div class="mobile-nav-overlay" id="mobile-nav" data-js-mobile-nav role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="mobile-nav-close" data-js-hamburger aria-label="Close navigation menu">&times;</button>
+    <nav aria-label="Mobile navigation">
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html" data-js-nav-link>Home</a></li>
+        <li><a href="./about.html" data-js-nav-link>About Me</a></li>
+        <li><a href="./work.html" data-js-nav-link class="active" aria-current="page">Gallery</a></li>
+        <li><a href="./exhibitions.html" data-js-nav-link>Exhibitions</a></li>
+        <li><a href="./journals.html" data-js-nav-link>Journals</a></li>
+        <li><a href="./contact.html" data-js-nav-link>Contact</a></li>
       </ul>
     </nav>
   </div>
 
   <!-- Navigation -->
-  <nav class="nav-bar nav" id="main-nav" aria-label="Main navigation">
+  <nav class="nav-bar nav" data-js-navbar id="main-nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a href="#" class="nav-logo" onclick="navigate('series-index'); return false;" aria-label="Siti Fatima — Gallery">
         Siti Fatima
       </a>
-      <ul class="nav-links" role="list">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="./about.html">About Me</a></li>
-        <li><a href="./work.html" class="active">Gallery</a></li>
-        <li><a href="./exhibitions.html">Exhibitions</a></li>
-        <li><a href="./journals.html">Journals</a></li>
-        <li><a href="./contact.html">Contact</a></li>
+      <ul class="nav-links" role="list" aria-label="Site pages">
+        <li><a href="../index.html" data-js-nav-link>Home</a></li>
+        <li><a href="./about.html" data-js-nav-link>About Me</a></li>
+        <li><a href="./work.html" data-js-nav-link class="active" aria-current="page">Gallery</a></li>
+        <li><a href="./exhibitions.html" data-js-nav-link>Exhibitions</a></li>
+        <li><a href="./journals.html" data-js-nav-link>Journals</a></li>
+        <li><a href="./contact.html" data-js-nav-link>Contact</a></li>
       </ul>
       <div class="nav-controls">
-        <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
+        <button class="hamburger" data-js-hamburger aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -1695,21 +1667,9 @@
         <!-- Horizontal Series Carousel -->
         <div class="series-carousel-container">
           <div class="series-strip-wrapper">
-            <button class="strip-nav-btn prev" id="strip-prev" aria-label="Scroll carousel left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </button>
             <div class="series-strip" id="series-strip" role="list" aria-label="Browse series collection">
               <!-- Dynamically populated carousel cards -->
             </div>
-            <button class="strip-nav-btn next" id="strip-next" aria-label="Scroll carousel right">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </button>
           </div>
         </div>
 
@@ -1923,14 +1883,53 @@
     const SERIES = [];
     let currentSeriesIndex = 0;
     let currentArtworkId = null;
+    let lastOriginViewId = 'series-index';
+    let lastOriginScrollY = 0;
+    let lastOpenedArtworkCardId = null;
+
+    const FALLBACK_SERIES = [
+      {
+        id: 1,
+        title: 'In Search of Soul',
+        medium: 'Oil on Canvas',
+        desc: 'A series of deep, layered oil paintings exploring the spiritual search for identity, inner silence, and the path towards enlightenment.',
+        cover: '/uploads/In_search_of_Soul_oil_on_canvas_size_-_40_X46_year_-2023.webp',
+        artworks: [
+          { id: '1', title: 'In Search of Soul', medium: 'Oil on Canvas', size: '40" x 46"', year: '2023', price: '$1,800', concept: 'A journey inward — layers of color explore the restless search for identity and meaning.', img: '/uploads/In_search_of_Soul_oil_on_canvas_size_-_40_X46_year_-2023.webp', thumb: '/uploads/thumbs/In_search_of_Soul_oil_on_canvas_size_-_40_X46_year_-2023.webp', status: 'Available', edition: 'Unique work', tags: ['oil-on-canvas'] },
+          { id: '2', title: 'Ultimate Knowledge', medium: 'Oil on Canvas', size: '24" x 30"', year: '2024', price: '$1,500', concept: 'A profound depiction of spiritual realization and the culmination of inner learning.', img: '/uploads/Ultimate_Knowledge_oil_on_canvas_size_-_24_X30_year_-_2024.webp', thumb: '/uploads/thumbs/Ultimate_Knowledge_oil_on_canvas_size_-_24_X30_year_-_2024.webp', status: 'Available', edition: 'Unique work', tags: ['oil-on-canvas'] },
+          { id: '3', title: 'Inner Silence', medium: 'Oil on Canvas', size: '24" x 30"', year: '2023', price: '$1,100', concept: 'An exploration of quietness and spiritual introspection.', img: '/uploads/IMG_5789.webp', thumb: '/uploads/thumbs/IMG_5789.webp', status: 'Available', edition: 'Unique work', tags: ['oil-on-canvas'] }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Sufi & Folklore',
+        medium: 'Oil on Canvas',
+        desc: 'Portraits and figurative scenes inspired by Sufism, folk songs, and the union of spiritual traditions in Bengal.',
+        cover: '/uploads/IMG_0251.webp',
+        artworks: [
+          { id: '6', title: 'The Galloping Horse of Hason Raja', medium: 'Oil on Canvas', size: '36" x 48"', year: '2023', price: '$2,200', concept: 'Inspired by the mystic song of Hason Raja — symbolizing the journey of life.', img: '/uploads/IMG_0251.webp', thumb: '/uploads/thumbs/IMG_0251.webp', status: 'Available', edition: 'Unique work', tags: ['oil-on-canvas'] },
+          { id: '7', title: 'Lalon in Contemplation', medium: 'Oil on Canvas', size: '30" x 40"', year: '2024', price: '$1,850', concept: 'A tribute to the Baul saint Lalon Shah.', img: '/uploads/IMG_3956.webp', thumb: '/uploads/thumbs/IMG_3956.webp', status: 'Available', edition: 'Unique work', tags: ['oil-on-canvas'] }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Barriers & Boundaries',
+        medium: 'Mixed Media',
+        desc: 'An intense exploration of limitations, resistance, and the eventual breakthrough of light through physical and psychological barriers.',
+        cover: '/uploads/IMG_3975.webp',
+        artworks: [
+          { id: '10', title: 'Beyond the Veil', medium: 'Mixed Media on Wood', size: '30" x 42"', year: '2024', price: '$1,600', concept: 'Textured surfaces depicting structural barriers and spiritual passage.', img: '/uploads/IMG_3975.webp', thumb: '/uploads/thumbs/IMG_3975.webp', status: 'Available', edition: 'Unique work', tags: ['mixed-media'] }
+        ]
+      }
+    ];
 
     // Load series and artworks dynamically from database APIs
     async function loadGalleryData() {
       try {
         const t = Date.now();
         const [seriesRes, artworksRes] = await Promise.all([
-          fetch(`/api/series?_t=${t}`).then(r => r.json()),
-          fetch(`/api/artworks?_t=${t}`).then(r => r.json())
+          fetch(`/api/series?_t=${t}`).then(r => r.ok ? r.json() : []),
+          fetch(`/api/artworks?_t=${t}`).then(r => r.ok ? r.json() : [])
         ]);
 
         const rawSeries = Array.isArray(seriesRes) ? seriesRes : [];
@@ -2006,11 +2005,19 @@
         }
 
         SERIES.length = 0;
-        SERIES.push(...dynamicSeries);
+        if (dynamicSeries.length > 0) {
+          SERIES.push(...dynamicSeries);
+        } else {
+          SERIES.push(...FALLBACK_SERIES);
+        }
 
         renderSeriesLanding();
       } catch (err) {
         console.error('Error loading gallery data dynamically:', err);
+        if (SERIES.length === 0) {
+          SERIES.push(...FALLBACK_SERIES);
+        }
+        renderSeriesLanding();
       }
     }
 
@@ -2199,6 +2206,7 @@
       artworks.forEach((aw) => {
         const card = document.createElement('div');
         card.className = 'masonry-card fade-up';
+        card.id = `artwork-card-masonry-${aw.id}`;
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
         card.setAttribute('aria-label', `View artwork: ${aw.title}`);
@@ -2272,6 +2280,7 @@
       s.artworks.forEach((aw, i) => {
         const tile = document.createElement('div');
         tile.className = 'artwork-tile fade-up' + (i === 0 && s.artworks.length > 2 ? ' wide' : '');
+        tile.id = `artwork-card-gallery-${aw.id}`;
         tile.setAttribute('role', 'button');
         tile.setAttribute('tabindex', '0');
         tile.setAttribute('aria-label', 'View artwork: ' + aw.title);
@@ -2310,6 +2319,22 @@
     }
 
     function openArtwork(seriesIdx, artworkId) {
+      // Capture origin view and scroll position before entering detail view
+      const activeView = document.querySelector('.view.active');
+      if (activeView && activeView.id !== 'view-artwork-detail') {
+        if (activeView.id === 'view-series-index') {
+          lastOriginViewId = 'series-index';
+          lastOpenedArtworkCardId = `artwork-card-masonry-${artworkId}`;
+        } else if (activeView.id === 'view-series-gallery') {
+          lastOriginViewId = 'series-gallery';
+          lastOpenedArtworkCardId = `artwork-card-gallery-${artworkId}`;
+        } else {
+          lastOriginViewId = 'series-index';
+          lastOpenedArtworkCardId = null;
+        }
+        lastOriginScrollY = window.scrollY;
+      }
+
       currentSeriesIndex = seriesIdx;
       currentArtworkId = artworkId;
       const s = SERIES[seriesIdx];
@@ -2393,7 +2418,45 @@
     }
 
     function closeArtwork() {
-      navigate('series-gallery');
+      const originView = lastOriginViewId || 'series-index';
+      const originScrollY = lastOriginScrollY || 0;
+      const targetCardId = lastOpenedArtworkCardId;
+
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      let targetView = null;
+      if (originView === 'series-index') {
+        targetView = document.getElementById('view-series-index');
+      } else if (originView === 'series-gallery') {
+        targetView = document.getElementById('view-series-gallery');
+      } else {
+        targetView = document.getElementById('view-series-index');
+      }
+
+      if (targetView) {
+        targetView.classList.add('active');
+        targetView.setAttribute('tabindex', '-1');
+        targetView.focus();
+      }
+
+      closeMobileMenu();
+      updateNavTheme();
+
+      // Instantly restore scroll position
+      window.scrollTo({ top: originScrollY, behavior: 'instant' });
+
+      // Smoothly scroll target card into center view and trigger visual highlight glow
+      if (targetCardId) {
+        const cardEl = document.getElementById(targetCardId);
+        if (cardEl) {
+          cardEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          cardEl.classList.remove('artwork-return-highlight');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('artwork-return-highlight');
+          setTimeout(() => {
+            cardEl.classList.remove('artwork-return-highlight');
+          }, 1600);
+        }
+      }
     }
 
     /* ══════════════════════════════════════════════════
@@ -2433,20 +2496,12 @@
     /* ══════════════════════════════════════════════════
        MOBILE MENU
        ══════════════════════════════════════════════════ */
-    const hamburgerBtn = document.getElementById('hamburger-btn');
-    const mobileOverlay = document.getElementById('mobile-overlay');
-    const mobileClose = document.getElementById('mobile-close');
+    const hamburgerBtn = document.querySelector('[data-js-hamburger]');
+    const mobileOverlay = document.querySelector('[data-js-mobile-nav]');
 
-    hamburgerBtn.addEventListener('click', () => {
-      mobileOverlay.classList.add('open');
-      hamburgerBtn.setAttribute('aria-expanded', 'true');
-      mobileClose.focus();
-    });
-    mobileClose.addEventListener('click', closeMobileMenu);
     function closeMobileMenu() {
-      mobileOverlay.classList.remove('open');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-      hamburgerBtn.focus();
+      if (mobileOverlay) mobileOverlay.classList.remove('open');
+      if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
     }
 
     /* ══════════════════════════════════════════════════
@@ -2537,7 +2592,7 @@
         return;
       }
 
-      if (e.key === 'Tab' && mobileOverlay.classList.contains('open')) {
+      if (e.key === 'Tab' && mobileOverlay && mobileOverlay.classList.contains('open')) {
         const focusableEls = mobileOverlay.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
         if (focusableEls.length > 0) {
           const firstEl = focusableEls[0];

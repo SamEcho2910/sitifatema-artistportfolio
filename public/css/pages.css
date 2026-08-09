@@ -448,6 +448,10 @@
    about.html — TWO-COLUMN LAYOUT OVERRIDES
    ═══════════════════════════════════════════════════════════ */
 
+.about-two-column {
+  align-items: start;
+}
+
 .about-portrait,
 .portrait-placeholder {
   position: relative;
@@ -456,9 +460,10 @@
   overflow: hidden;
   margin: 0 auto;
   justify-self: center;
-  align-self: center;
+  align-self: start;
   width: 100%;
-  max-width: 380px;
+  max-width: 480px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
 }
 
 .about-portrait img,
